@@ -1,93 +1,130 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <!-- Character Encoding -->
     <meta charset="UTF-8" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="https://i.pinimg.com/1200x/25/fa/d2/25fad28281962fea4c9ced45d62cc8d7.jpg"
-      class="h-10 w-10 rounded-full"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   
-    
-    <!-- Basic -->
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Title -->
+    <!-- Responsive Design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Website Title -->
     <title>
-      Adhishakthi Astrology & Love Marriage Problem Specialist
+      Pandith Thulsidas | Love Marriage & Relationship Problem Specialist
     </title>
 
-    <!-- Primary meta description (SEO) -->
+    <!-- SEO Meta Description -->
     <meta
-    name="description"
-    content=" Adhishakthi Astrology
-     offers traditional spiritual guidance for personal, relationship, marriage and career concerns. Confidential consultations and culturally rooted spiritual practices."
+      name="description"
+      content=" Pandith Thulsidas offers traditional spiritual guidance for love problems, love marriage issues, relationship concerns, family problems, marriage guidance and career concerns. Get confidential consultations and personalized spiritual guidance."
     />
 
-    <!-- Optional meta keywords (can help a bit, not required) -->
-   <meta
-    name="keywords"
-    content="spiritual guidance, relationship guidance, marriage guidance, personal guidance, career guidance, traditional spiritual practices, "
+    <!-- SEO Keywords -->
+    <meta
+      name="keywords"
+      content="Adhishakthi Astrology, Love Marriage Specialist, Love Problem Solution, Marriage Problem Solution, Relationship Problems, Family Problems, Astrology, Spiritual Guidance, Marriage Guidance, Career Guidance, Astrologer"
     />
 
-    <!-- Canonical (replace with your real URL) -->
-    <link rel="canonical" href="http://adhishakthiastrologer.com/"/>
+    <!-- Search Engine Indexing -->
+    <meta name="robots" content="index, follow, max-image-preview:large" />
 
-    <!-- Open Graph / Social -->
+    <!-- Author -->
+    <meta name="author" content="Pandith Thulsidas" />
+
+    <!-- Website Language -->
+    <meta http-equiv="content-language" content="en" />
+
+    <!-- Canonical URL -->
+    <link
+      rel="canonical"
+      href="https://pandiththulsidas.com"
+    />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/jpeg"
+      href="https://i.pinimg.com/736x/2e/71/29/2e7129f898d5ec6fc4fe98b074886376.jpg"
+    />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#1a0b2e" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:site_name"
+      content="Pandith Thulsidas"
+    />
     <meta
       property="og:title"
-      content="Adhishakthi Astrology
-       | Traditional Spiritual & Personal Guidance"
+      content="Pandith Thulsidas | Love Marriage & Relationship Guidance"
     />
     <meta
-    property="og:description"
-    content="Adhishakthi Astrology
-    offers traditional spiritual guidance for relationship, marriage, personal and career concerns, with confidential consultations and culturally rooted spiritual practices."
-  />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://adhishakthiastrologer.com/"/>
-    <!-- Replace with a path to a good image for link previews -->
+      property="og:description"
+      content="Get traditional spiritual guidance for love problems, marriage issues, relationship concerns, family matters and career guidance. Confidential consultations at Adhishakthi Astrology."
+      .
+    />
+    <meta
+      property="og:url"
+      content="https://pandiththulsidas.com"
+    />
+    <meta
+      property="og:image"
+      content="https://i.pinimg.com/1200x/25/fa/d2/25fad28281962fea4c9ced45d62cc8d7.jpg"
+    />
+    <meta property="og:image:alt" content="Pandith Thulsidas" />
+    <meta property="og:locale" content="en_IN" />
 
-    <!-- Twitter Card -->
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-   <meta
+    <meta
       name="twitter:title"
-      content="https://adhishakthiastrologer.com/
-      | Traditional Spiritual & Personal Guidance"
+      content="Pandith Thulsidas | Love Marriage & Relationship Guidance"
     />
     <meta
       name="twitter:description"
-      content="Adhishakthi Astrology
-       offers traditional spiritual guidance for relationship, marriage, personal and career concerns, with confidential consultations and culturally rooted spiritual practices."
+      content="Traditional spiritual guidance for love, marriage, relationship, family and career concerns. Contact Pandith Thulsidas for confidential consultations."
+    />
+    <meta
+      name="twitter:image"
+      content="https://i.pinimg.com/1200x/25/fa/d2/25fad28281962fea4c9ced45d62cc8d7.jpg"
     />
 
-    <!-- Google tag (gtag.js) event - delayed navigation helper -->
-      <script>
-        // Helper function to delay opening a URL until a gtag event is sent.
-        // Call it in response to an action that should navigate to a URL.
-        function gtagSendEvent(url) {
-          var callback = function () {
-            if (typeof url === 'string') {
-              window.location = url;
-            }
-          };
-          gtag('event', 'conversion_event_contact', {
-            'event_callback': callback,
-            'event_timeout': 2000,
-            // <event_parameters>
-          });
+    <!-- Google Analytics / Google Ads -->
+    <!-- Add your actual Google tag ID here before enabling tracking -->
+
+    <!-- Google Conversion Event Helper -->
+    <script>
+      function gtagSendEvent(url) {
+        if (typeof window.gtag !== "function") {
+          if (typeof url === "string") {
+            window.location.href = url;
+          }
           return false;
         }
-      </script>
 
-   
-    <title>Adhishakthi Astrology Relationship, Marriage & Career Guidance</title>
+        const callback = function () {
+          if (typeof url === "string") {
+            window.location.href = url;
+          }
+        };
+
+        window.gtag("event", "conversion_event_contact", {
+          event_callback: callback,
+          event_timeout: 2000,
+        });
+
+        return false;
+      }
+    </script>
+
   </head>
+
   <body>
     <div id="root"></div>
+
+    <!-- React Application -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

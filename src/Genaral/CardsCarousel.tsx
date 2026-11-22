@@ -1,3 +1,4 @@
+
 "use client";
 
 import Autoplay from "embla-carousel-autoplay";
@@ -9,20 +10,21 @@ import {
   MessageCircle,
   Sparkles,
   ArrowRight,
-  Star,
+  ArrowUpRight,
   ShieldCheck,
 } from "lucide-react";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { phone_number, whatsapp_number } from "./secret";
 
 const CardCarousel = () => {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
       loop: true,
       align: "center",
       skipSnaps: false,
-      containScroll: "trimSnaps",
     },
     [
       Autoplay({
@@ -47,14 +49,18 @@ const CardCarousel = () => {
       title: "Love & Relationship Guidance",
       shortTitle: "Love & Relationships",
       desc: "Thoughtful guidance for relationship concerns, misunderstandings, emotional connection and harmony in your love life.",
-      img: "https://i.pinimg.com/736x/5e/74/25/5e7425172b397ad5e9f4073db1410636.jpg",
+      img: "https://i.pinimg.com/736x/c0/cc/9d/c0cc9d9911a295868803214a0a7f887a.jpg",
+      color: "bg-[#fce8df]",
+      accent: "text-[#df7959]",
     },
     {
       number: "02",
       title: "Spiritual Reading",
       shortTitle: "Spiritual Reading",
       desc: "Explore traditional spiritual insights for love, marriage, career, finances and important life decisions.",
-      img: "https://i.pinimg.com/736x/89/7f/ab/897fab251dd39b6b5ff06a7e097a5a46.jpg",
+      img: "https://i.pinimg.com/736x/c0/cc/9d/c0cc9d9911a295868803214a0a7f887a.jpg",
+      color: "bg-[#e9e7fb]",
+      accent: "text-[#7771bb]",
     },
     {
       number: "03",
@@ -62,303 +68,342 @@ const CardCarousel = () => {
       shortTitle: "Business & Career",
       desc: "Guidance for business challenges, career decisions, growth opportunities and creating a positive direction.",
       img: "https://i.pinimg.com/736x/0a/51/03/0a51033f2bba92f3b24fb5a7108415a4.jpg",
+      color: "bg-[#e2eee9]",
+      accent: "text-[#548b76]",
     },
   ];
 
+  const scrollTo = useCallback(
+    (index: number) => {
+      emblaApi?.scrollTo(index);
+    },
+    [emblaApi]
+  );
+
+  // Track active slide
+  const handleSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  // Register Embla selection events
+  useState(() => {
+    if (!emblaApi) return;
+
+    emblaApi.on("select", handleSelect);
+    emblaApi.on("reInit", handleSelect);
+
+    return () => {
+      emblaApi.off("select", handleSelect);
+      emblaApi.off("reInit", handleSelect);
+    };
+  });
+
   return (
-    <section className="relative overflow-hidden bg-[#0d0907] py-20 md:py-28">
-      {/* ========================================= */}
-      {/* BACKGROUND ATMOSPHERE */}
-      {/* ========================================= */}
+    <section className="relative overflow-hidden bg-[#f7f6f2] px-5 py-20 md:py-28">
 
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-[#c9a45b]/10 blur-[130px]" />
+      {/* BACKGROUND DECORATION */}
+      <div className="pointer-events-none absolute -left-40 top-10 h-[450px] w-[450px] rounded-full bg-[#e7e3ff]/70 blur-[120px]" />
 
-        <div className="absolute -bottom-48 -left-40 w-[500px] h-[500px] rounded-full bg-[#8b1e1e]/10 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-[#ffe4d9]/70 blur-[120px]" />
 
-        <div className="absolute top-1/3 -right-40 w-[450px] h-[450px] rounded-full bg-[#c9a45b]/5 blur-[120px]" />
-      </div>
+      <div className="relative z-10 mx-auto max-w-[1450px]">
 
-      {/* Subtle grid */}
+        {/* SECTION HEADING */}
+        <div className="mb-14 grid items-end gap-7 lg:grid-cols-[1fr_0.75fr]">
 
-      <div
-        className="absolute inset-0 opacity-[0.025] pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(#d8b568 1px, transparent 1px), linear-gradient(90deg, #d8b568 1px, transparent 1px)",
-          backgroundSize: "70px 70px",
-        }}
-      />
+          <div>
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#e8ddd5] bg-white px-4 py-2">
+              <Sparkles className="h-4 w-4 text-[#e17b58]" />
 
-      {/* ========================================= */}
-      {/* SECTION HEADING */}
-      {/* ========================================= */}
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#e17b58]">
+                Personalized Guidance
+              </span>
+            </div>
 
-      <div className="relative z-10 max-w-3xl mx-auto px-5 text-center mb-12 md:mb-16">
-        <div className="flex items-center justify-center gap-3 mb-5">
-          <span className="w-10 md:w-14 h-px bg-gradient-to-r from-transparent to-[#c9a45b]" />
-
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#d9b96e]" />
-
-            <span className="text-[10px] md:text-xs font-bold tracking-[0.3em] text-[#d9b96e]">
-              PERSONALIZED GUIDANCE
-            </span>
-
-            <Sparkles className="w-4 h-4 text-[#d9b96e]" />
+            <h2 className="montserrat max-w-3xl text-4xl font-black leading-[1.12] tracking-tight text-[#202c48] sm:text-5xl lg:text-6xl">
+              Guidance For Your
+              <span className="mt-2 block text-[#e17b58]">
+                Important Life Decisions.
+              </span>
+            </h2>
           </div>
 
-          <span className="w-10 md:w-14 h-px bg-gradient-to-l from-transparent to-[#c9a45b]" />
-        </div>
+          <div className="lg:pb-2">
+            <p className="open-sans max-w-xl text-sm leading-8 text-[#747c8b] md:text-base">
+              Explore traditional astrology and spiritual guidance for
+              relationships, personal growth, career and important areas
+              of life.
+            </p>
 
-        <h2 className="montserrat text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#fff8e8] leading-[1.08]">
-          Guidance For Your
-          <span className="block mt-2 bg-gradient-to-r from-[#c9a45b] via-[#f0d58b] to-[#b28535] bg-clip-text text-transparent">
-            Important Life Decisions
-          </span>
-        </h2>
-
-        {/* Gold divider */}
-
-        <div className="flex items-center justify-center gap-3 my-7">
-          <span className="w-16 md:w-24 h-px bg-gradient-to-r from-transparent to-[#c9a45b]" />
-
-          <span className="w-2.5 h-2.5 rotate-45 border border-[#d9b96e] bg-[#0d0907]" />
-
-          <span className="w-16 md:w-24 h-px bg-gradient-to-l from-transparent to-[#c9a45b]" />
-        </div>
-
-        <p className="open-sans text-sm md:text-base lg:text-lg leading-7 text-[#b9aa9b]">
-          Explore traditional astrology and spiritual guidance for
-          relationships, personal growth, career and life.
-        </p>
-      </div>
-
-      {/* ========================================= */}
-      {/* CAROUSEL */}
-      {/* ========================================= */}
-
-      <div
-        className="relative z-10 w-full overflow-hidden"
-        ref={emblaRef}
-      >
-        <div className="flex items-stretch">
-          {cards.map((card) => (
-            <div
-              key={card.number}
-              className="flex-[0_0_91%] sm:flex-[0_0_72%] md:flex-[0_0_48%] lg:flex-[0_0_35%] xl:flex-[0_0_31%] px-3 md:px-4"
-            >
-              <article className="group relative h-full min-h-[560px] bg-[#17100c] rounded-[28px] overflow-hidden border border-[#c9a45b]/15 shadow-[0_20px_60px_rgba(0,0,0,0.35)] hover:border-[#c9a45b]/45 hover:-translate-y-2 hover:shadow-[0_30px_75px_rgba(0,0,0,0.5)] transition-all duration-500">
-                {/* ================================= */}
-                {/* IMAGE */}
-                {/* ================================= */}
-
-                <div className="relative h-64 md:h-72 overflow-hidden">
-                  <img
-                    src={card.img}
-                    alt={card.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-
-                  {/* Cinematic overlay */}
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d0907] via-[#0d0907]/20 to-transparent" />
-
-                  <div className="absolute inset-0 bg-[#8b1e1e]/0 group-hover:bg-[#8b1e1e]/10 transition-colors duration-500" />
-
-                  {/* Number */}
-
-                  <div className="absolute top-5 left-5 w-10 h-10 rounded-full bg-[#0d0907]/75 backdrop-blur-md border border-[#e0bd68]/50 flex items-center justify-center">
-                    <span className="text-xs font-bold text-[#f1d58b]">
-                      {card.number}
-                    </span>
-                  </div>
-
-                  {/* Sparkle */}
-
-                  <div className="absolute top-5 right-5 w-10 h-10 rounded-full bg-[#0d0907]/65 backdrop-blur-md border border-white/10 flex items-center justify-center">
-                    <Sparkles className="w-4 h-4 text-[#e0bd6a]" />
-                  </div>
-
-                  {/* Category */}
-
-                  <div className="absolute bottom-5 left-5 right-5">
-                    <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d0907]/75 backdrop-blur-md border border-[#e0bd68]/30 text-[11px] font-semibold text-[#f4dda0]">
-                      <Star className="w-3 h-3 fill-[#e0bd68] text-[#e0bd68]" />
-                      {card.shortTitle}
-                    </span>
-                  </div>
-                </div>
-
-                {/* ================================= */}
-                {/* CONTENT */}
-                {/* ================================= */}
-
-                <div className="relative p-6 md:p-7 flex flex-col h-[280px]">
-                  {/* Gold top line */}
-
-                  <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-[#c9a45b]/50 to-transparent" />
-
-                  {/* Label */}
-
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="w-7 h-px bg-[#c9a45b]" />
-
-                    <span className="text-[9px] md:text-[10px] tracking-[0.2em] font-bold text-[#b99348]">
-                      TRADITIONAL GUIDANCE
-                    </span>
-                  </div>
-
-                  {/* Title */}
-
-                  <h3 className="montserrat text-xl md:text-2xl font-extrabold text-[#fff6e4] leading-snug group-hover:text-[#e5c878] transition-colors duration-300">
-                    {card.title}
-                  </h3>
-
-                  {/* Description */}
-
-                  <p className="open-sans mt-3 text-sm md:text-[15px] leading-6 text-[#aa9b8d]">
-                    {card.desc}
-                  </p>
-
-                  {/* Bottom */}
-
-                  <div className="mt-auto pt-5 flex items-center justify-between gap-3">
-                    <Link
-                      to="/services"
-                      className="group/link inline-flex items-center gap-2 text-sm font-bold text-[#d5b35f]"
-                    >
-                      <span className="relative">
-                        Learn More
-
-                        <span className="absolute -bottom-1 left-0 w-0 h-px bg-[#d5b35f] group-hover/link:w-full transition-all duration-300" />
-                      </span>
-
-                      <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform duration-300" />
-                    </Link>
-
-                    <a
-                      href={`tel:${phone_number}`}
-                      className="w-11 h-11 rounded-full bg-[#c9a45b]/10 border border-[#c9a45b]/25 flex items-center justify-center text-[#d9b96e] hover:bg-[#8b1e1e] hover:border-[#8b1e1e] hover:text-white transition-all duration-300"
-                      aria-label="Call for consultation"
-                    >
-                      <Phone className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-              </article>
+            <div className="mt-5 flex items-center gap-3">
+              <span className="h-[3px] w-12 rounded-full bg-[#e17b58]" />
+              <span className="text-xs font-bold text-[#202c48]">
+                Traditional Wisdom · Personal Attention
+              </span>
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ========================================= */}
-      {/* NAVIGATION */}
-      {/* ========================================= */}
-
-      <div className="relative z-20 flex items-center justify-center gap-4 mt-10">
-        <button
-          onClick={scrollPrev}
-          aria-label="Previous service"
-          className="group w-12 h-12 rounded-full bg-[#17100c] border border-[#c9a45b]/25 text-[#d8b568] flex items-center justify-center shadow-lg hover:bg-[#c9a45b] hover:text-[#17100c] hover:border-[#c9a45b] transition-all duration-300"
-        >
-          <ChevronLeft className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
-        </button>
-
-        <div className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#17100c] border border-[#c9a45b]/15">
-          <Sparkles className="w-3.5 h-3.5 text-[#c9a45b]" />
-
-          <span className="text-[10px] md:text-xs font-semibold tracking-[0.15em] text-[#968678]">
-            EXPLORE OUR GUIDANCE
-          </span>
-
-          <Sparkles className="w-3.5 h-3.5 text-[#c9a45b]" />
+          </div>
         </div>
 
-        <button
-          onClick={scrollNext}
-          aria-label="Next service"
-          className="group w-12 h-12 rounded-full bg-[#17100c] border border-[#c9a45b]/25 text-[#d8b568] flex items-center justify-center shadow-lg hover:bg-[#c9a45b] hover:text-[#17100c] hover:border-[#c9a45b] transition-all duration-300"
-        >
-          <ChevronRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
-        </button>
-      </div>
+        {/* CAROUSEL */}
+        <div className="relative">
 
-      {/* ========================================= */}
-      {/* BOTTOM CTA */}
-      {/* ========================================= */}
+          <div ref={emblaRef} className="overflow-hidden">
+            <div className="flex items-stretch">
 
-      <div className="relative z-10 max-w-4xl mx-auto px-5 mt-14 md:mt-16">
-        <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#21150f] via-[#160e0a] to-[#0d0907] border border-[#c9a45b]/20 px-6 py-7 md:px-9 md:py-8">
-          {/* Glow */}
+              {cards.map((card) => (
+                <div
+                  key={card.number}
+                  className="min-w-0 flex-[0_0_94%] px-2 sm:flex-[0_0_75%] md:flex-[0_0_65%] lg:flex-[0_0_55%] xl:flex-[0_0_48%] md:px-4"
+                >
 
-          <div className="absolute -right-20 -top-20 w-56 h-56 rounded-full bg-[#c9a45b]/10 blur-[80px]" />
+                  <article className="group relative grid h-full overflow-hidden rounded-[28px] border border-[#e8e4dc] bg-white shadow-[0_12px_40px_rgba(32,44,72,0.06)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_65px_rgba(32,44,72,0.12)] md:grid-cols-[0.9fr_1.1fr]">
 
-          <div className="absolute -left-20 -bottom-20 w-48 h-48 rounded-full bg-[#8b1e1e]/10 blur-[80px]" />
+                    {/* IMAGE SECTION */}
+                    <div className="relative min-h-[260px] overflow-hidden md:min-h-[430px]">
 
-          <div className="relative flex flex-col sm:flex-row items-center justify-between gap-6">
-            {/* Text */}
+                      <img
+                        src={card.img}
+                        alt={card.title}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
 
-            <div className="text-center sm:text-left">
-              <div className="flex items-center justify-center sm:justify-start gap-2 mb-2">
-                <ShieldCheck className="w-4 h-4 text-[#d9b96e]" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#17243a]/65 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#17243a]/10" />
 
-                <span className="text-[9px] font-bold tracking-[0.22em] text-[#c9a45b]">
-                  PERSONAL CONSULTATION
+                      {/* NUMBER */}
+                      <div className="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/50 bg-white/90 text-sm font-black text-[#202c48] shadow-lg backdrop-blur-md">
+                        {card.number}
+                      </div>
+
+                      {/* IMAGE CATEGORY */}
+                      <div className="absolute bottom-5 left-5 right-5">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#202c48]/65 px-4 py-2 text-[10px] font-bold text-white backdrop-blur-md">
+                          <Sparkles className="h-3.5 w-3.5 text-[#ffb69c]" />
+                          {card.shortTitle}
+                        </span>
+                      </div>
+
+                    </div>
+
+                    {/* CONTENT SECTION */}
+                    <div className="relative flex flex-col justify-center p-6 sm:p-8 md:p-9">
+
+                      {/* DECORATIVE SHAPE */}
+                      <div className={`absolute -right-12 -top-12 h-40 w-40 rounded-full ${card.color} opacity-50 blur-2xl`} />
+
+                      <div className="relative">
+
+                        {/* LABEL */}
+                        <div className="mb-5 flex items-center gap-2">
+                          <span className="h-[2px] w-7 rounded-full bg-[#e17b58]" />
+
+                          <span className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-[#e17b58]">
+                            Traditional Guidance
+                          </span>
+                        </div>
+
+                        {/* TITLE */}
+                        <h3 className="montserrat text-2xl font-black leading-tight text-[#202c48] transition-colors duration-300 group-hover:text-[#e17b58] sm:text-3xl">
+                          {card.title}
+                        </h3>
+
+                        {/* DESCRIPTION */}
+                        <p className="open-sans mt-5 text-sm leading-7 text-[#7a8290] md:text-[15px]">
+                          {card.desc}
+                        </p>
+
+                        {/* FEATURE */}
+                        <div className="mt-7 flex items-center gap-3 rounded-xl bg-[#f7f6f2] p-3.5">
+                          <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${card.color}`}>
+                            <ShieldCheck className={`h-5 w-5 ${card.accent}`} />
+                          </div>
+
+                          <div>
+                            <p className="text-xs font-extrabold text-[#202c48]">
+                              Personal Consultation
+                            </p>
+                            <p className="mt-1 text-[10px] text-[#969ba5]">
+                              Discuss your concerns directly
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* BUTTONS */}
+                        <div className="mt-7 flex flex-wrap items-center gap-3">
+
+                          <Link
+                            to="/services"
+                            className="group/link inline-flex items-center gap-2 rounded-xl bg-[#202c48] px-5 py-3.5 text-xs font-bold text-white transition-all duration-300 hover:bg-[#344568]"
+                          >
+                            Learn More
+
+                            <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
+                          </Link>
+
+                          <a
+                            href={`tel:${phone_number}`}
+                            aria-label="Call for consultation"
+                            className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#e5e1d9] bg-white text-[#202c48] transition-all duration-300 hover:border-[#e17b58] hover:bg-[#e17b58] hover:text-white"
+                          >
+                            <Phone className="h-4 w-4" />
+                          </a>
+
+                        </div>
+
+                        {/* INDEX */}
+                        <div className="mt-8 flex items-center gap-3">
+                          <span className="text-xs font-black text-[#e17b58]">
+                            {card.number}
+                          </span>
+
+                          <div className="h-px w-12 bg-[#dedbd4]" />
+
+                          <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#a2a5ad]">
+                            Guidance Category
+                          </span>
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </article>
+                </div>
+              ))}
+
+            </div>
+          </div>
+
+          {/* NAVIGATION ARROWS */}
+          <button
+            onClick={scrollPrev}
+            aria-label="Previous slide"
+            className="absolute -left-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#e5e1d9] bg-white text-[#202c48] shadow-lg transition-all hover:bg-[#202c48] hover:text-white sm:-left-3 md:-left-5 md:h-12 md:w-12"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+
+          <button
+            onClick={scrollNext}
+            aria-label="Next slide"
+            className="absolute -right-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#e17b58] text-white shadow-lg transition-all hover:bg-[#ce6746] sm:-right-3 md:-right-5 md:h-12 md:w-12"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+
+        </div>
+
+        {/* CAROUSEL CONTROLS */}
+        <div className="mt-9 flex items-center justify-between border-t border-[#e3dfd7] pt-6">
+
+          {/* PAGINATION */}
+          <div className="flex items-center gap-2">
+            {cards.map((card, index) => (
+              <button
+                key={card.number}
+                onClick={() => scrollTo(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                className={`h-2 rounded-full transition-all duration-500 ${
+                  selectedIndex === index
+                    ? "w-10 bg-[#e17b58]"
+                    : "w-2 bg-[#d2cfc7] hover:bg-[#e17b58]"
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* COUNTER */}
+          <div className="flex items-center gap-3">
+            <span className="text-sm font-black text-[#e17b58]">
+              {String(selectedIndex + 1).padStart(2, "0")}
+            </span>
+
+            <span className="h-px w-8 bg-[#d2cfc7]" />
+
+            <span className="text-sm font-bold text-[#a2a5ad]">
+              {String(cards.length).padStart(2, "0")}
+            </span>
+          </div>
+
+          <p className="hidden text-[10px] font-bold uppercase tracking-[0.16em] text-[#969ba5] sm:block">
+            Explore Our Guidance
+          </p>
+
+        </div>
+
+        {/* BOTTOM CTA */}
+        <div className="relative mt-16 overflow-hidden rounded-[28px] bg-[#202c48] px-6 py-9 shadow-[0_20px_60px_rgba(32,44,72,0.14)] md:px-10 md:py-11">
+
+          <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border border-white/10" />
+
+          <div className="pointer-events-none absolute -right-5 -top-16 h-64 w-64 rounded-full border border-white/10" />
+
+          <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-[#e17b58]/20 blur-[90px]" />
+
+          <div className="relative flex flex-col items-center justify-between gap-7 lg:flex-row">
+
+            <div className="max-w-2xl text-center lg:text-left">
+
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2">
+                <ShieldCheck className="h-4 w-4 text-[#ffb69c]" />
+
+                <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#ffb69c]">
+                  Personal Consultation
                 </span>
               </div>
 
-              <p className="montserrat text-lg md:text-xl font-bold text-[#fff6e5]">
-                Need Personal Guidance?
+              <h3 className="montserrat text-2xl font-black text-white md:text-3xl lg:text-4xl">
+                Looking For Personal Guidance?
+              </h3>
+
+              <p className="mt-3 text-sm leading-7 text-white/65">
+                Connect with us to discuss your concerns and learn about
+                available consultation services.
               </p>
 
-              <p className="text-xs md:text-sm text-[#bcae9e] mt-1">
-                Speak directly with an experienced astrologer.
-              </p>
             </div>
 
-            {/* Buttons */}
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
 
-            <div className="flex gap-3 shrink-0">
               <a
                 href={`tel:${phone_number}`}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#8b1e1e] to-[#a52a2a] text-white text-sm font-bold shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#e17b58] px-7 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#ce6746]"
               >
-                <Phone className="w-4 h-4" />
+                <Phone className="h-4 w-4" />
                 Call Now
+                <ArrowUpRight className="h-4 w-4" />
               </a>
 
               <a
                 href={`https://wa.me/91${whatsapp_number}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[#c9a45b]/45 bg-[#c9a45b]/5 text-[#f0d68f] text-sm font-bold hover:bg-[#c9a45b]/10 hover:border-[#c9a45b]/70 transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-7 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white/20"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="h-4 w-4" />
                 WhatsApp
+                <ArrowUpRight className="h-4 w-4" />
               </a>
+
             </div>
           </div>
         </div>
-      </div>
 
-      {/* ========================================= */}
-      {/* BOTTOM DECORATION */}
-      {/* ========================================= */}
+        {/* FOOTER DECORATION */}
+        <div className="mt-9 flex items-center justify-center gap-3">
+          <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#e17b58]/40" />
 
-      <div className="relative z-10 flex items-center justify-center gap-3 mt-9">
-        <span className="w-12 md:w-20 h-px bg-gradient-to-r from-transparent to-[#c9a45b]/30" />
+          <Sparkles className="h-3.5 w-3.5 text-[#e17b58]" />
 
-        <Sparkles className="w-3 h-3 text-[#c9a45b]/50" />
+          <span className="text-center text-[9px] font-bold uppercase tracking-[0.18em] text-[#969ba5]">
+            Tradition · Guidance · Personal Attention
+          </span>
 
-        <span className="text-[9px] tracking-[0.18em] text-[#665b52]">
-          TRADITION • GUIDANCE • PERSONAL ATTENTION
-        </span>
+          <Sparkles className="h-3.5 w-3.5 text-[#e17b58]" />
 
-        <Sparkles className="w-3 h-3 text-[#c9a45b]/50" />
+          <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#e17b58]/40" />
+        </div>
 
-        <span className="w-12 md:w-20 h-px bg-gradient-to-l from-transparent to-[#c9a45b]/30" />
       </div>
     </section>
   );

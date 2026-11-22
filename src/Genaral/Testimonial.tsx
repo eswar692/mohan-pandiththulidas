@@ -1,9 +1,11 @@
+
 import {
   Quote,
   Star,
   MapPin,
   Sparkles,
   MessageCircle,
+  ArrowUpRight,
 } from "lucide-react";
 import { person_name, whatsapp_number } from "./secret";
 
@@ -93,180 +95,142 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="relative overflow-hidden bg-[#21140e] py-16 md:py-24 px-5">
+    <section className="relative isolate overflow-hidden bg-[#fffdfb] px-5 py-20 md:py-28">
 
-      {/* ======================================== */}
-      {/* BACKGROUND DECORATION */}
-      {/* ======================================== */}
+      {/* Background Decoration */}
+      <div className="pointer-events-none absolute -top-40 -right-32 h-[450px] w-[450px] rounded-full bg-[#f1e6f6] opacity-70 blur-[100px]" />
 
-      <div className="absolute -top-52 -right-52 w-[600px] h-[600px] rounded-full bg-[#c9a45b]/8 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -left-32 h-[450px] w-[450px] rounded-full bg-[#f9e9e3] opacity-70 blur-[100px]" />
 
-      <div className="absolute -bottom-52 -left-52 w-[600px] h-[600px] rounded-full bg-[#8b1e1e]/10 blur-3xl" />
+      <div className="relative z-10 mx-auto max-w-[1350px]">
 
-      <div className="absolute top-24 left-[5%] hidden lg:block w-28 h-28 rounded-full border border-[#c9a45b]/15" />
+        {/* Section Header */}
+        <div className="mx-auto max-w-3xl text-center">
 
-      <div className="absolute bottom-24 right-[5%] hidden lg:block w-20 h-20 rounded-full border border-[#c9a45b]/15" />
-
-      <div className="relative z-10 max-w-[1400px] mx-auto">
-
-        {/* ======================================== */}
-        {/* HEADER */}
-        {/* ======================================== */}
-
-        <div className="max-w-3xl mx-auto text-center">
-
-          <div className="flex items-center justify-center gap-2 mb-4">
-
-            <Sparkles className="w-4 h-4 text-[#dfbd6b]" />
-
-            <span className="text-xs md:text-sm font-bold tracking-[0.22em] text-[#d5b260]">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#e9d9ed] bg-[#f8f1fa] px-5 py-2">
+            <Sparkles className="h-4 w-4 text-[#a47aaf]" />
+            <span className="text-[11px] font-bold tracking-[0.2em] text-[#9870a6]">
               CLIENT EXPERIENCES
             </span>
-
-            <Sparkles className="w-4 h-4 text-[#dfbd6b]" />
-
+            <Sparkles className="h-4 w-4 text-[#a47aaf]" />
           </div>
 
-          <h2 className="montserrat text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#fff8e9] leading-tight">
-
-            Words From People
-            <span className="block text-[#e1be68]">
-              We've Guided
+          <h2 className="montserrat text-3xl font-extrabold leading-tight text-[#302536] sm:text-4xl md:text-5xl">
+            Real Experiences,
+            <span className="mt-2 block bg-gradient-to-r from-[#9870a6] via-[#b58dbd] to-[#c69a75] bg-clip-text text-transparent">
+              Personal Stories
             </span>
-
           </h2>
 
-          <div className="flex items-center justify-center gap-3 my-6">
-
-            <span className="w-16 h-px bg-[#c9a45b]" />
-
-            <span className="w-2 h-2 rotate-45 bg-[#c9a45b]" />
-
-            <span className="w-16 h-px bg-[#c9a45b]" />
-
+          <div className="my-7 flex items-center justify-center gap-3">
+            <span className="h-px w-14 bg-[#d9c4dd]" />
+            <span className="h-2.5 w-2.5 rotate-45 bg-[#c69a75]" />
+            <span className="h-px w-14 bg-[#d9c4dd]" />
           </div>
 
-          <p className="open-sans text-sm md:text-base leading-7 text-[#c8b9aa]">
+          <p className="open-sans mx-auto max-w-2xl text-sm leading-7 text-[#796d7c] md:text-base">
             Read experiences shared by people who sought personal,
             relationship, family, career and spiritual guidance.
           </p>
-
         </div>
 
-        {/* ======================================== */}
-        {/* TESTIMONIAL GRID */}
-        {/* ======================================== */}
+        {/* Review Highlights */}
+        <div className="mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-3 sm:gap-5">
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          {[
+            { value: "12+", label: "Experiences" },
+            { value: "5.0", label: "Star Rating" },
+            { value: "Personal", label: "Guidance" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-2xl border border-[#eee3ef] bg-white/80 px-2 py-4 text-center shadow-[0_5px_20px_rgba(75,48,78,0.04)] sm:py-5"
+            >
+              <h3 className="montserrat text-lg font-extrabold text-[#9870a6] sm:text-2xl">
+                {item.value}
+              </h3>
+              <p className="mt-1 text-[10px] font-medium text-[#887b8a] sm:text-xs">
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Testimonials Grid */}
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
 
           {testimonials.map((testimonial, index) => (
             <article
               key={`${testimonial.name}-${index}`}
-              className={`group relative overflow-hidden rounded-[26px] border border-[#d2b56d]/15 bg-[#faf7f0] p-6 md:p-7 shadow-[0_15px_45px_rgba(0,0,0,0.20)] hover:-translate-y-2 hover:border-[#d2b56d]/40 hover:shadow-[0_22px_55px_rgba(0,0,0,0.28)] transition-all duration-500 ${
-                index === 0
-                  ? "lg:col-span-2"
-                  : ""
+              className={`group relative flex flex-col overflow-hidden rounded-[25px] border border-[#eee4ef] bg-white p-6 shadow-[0_8px_35px_rgba(75,48,78,0.055)] transition-all duration-500 hover:-translate-y-2 hover:border-[#d7bce0] hover:shadow-[0_20px_45px_rgba(110,76,120,0.12)] md:p-7 ${
+                index === 0 ? "lg:col-span-2" : ""
               }`}
             >
 
-              {/* Gold top line */}
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#c9a45b] to-transparent opacity-70" />
+              {/* Card Accent */}
+              <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-[#b58dbd] via-[#e3c8d9] to-[#d4b68d] opacity-80" />
 
-              {/* Large Quote */}
-              <div className="absolute top-5 right-6">
+              {/* Decorative Quote */}
+              <Quote className="absolute right-5 top-5 h-11 w-11 rotate-180 text-[#f1e8f3] transition-colors duration-300 group-hover:text-[#e7d6eb]" />
 
-                <Quote
-                  className="w-12 h-12 text-[#d7c49c]/45 group-hover:text-[#c9a45b]/50 transition-colors"
-                  strokeWidth={1.5}
-                />
+              {/* Profile */}
+              <div className="relative z-10 flex items-center gap-4">
 
-              </div>
-
-              {/* ================================= */}
-              {/* USER */}
-              {/* ================================= */}
-
-              <div className="flex items-center gap-4">
-
-                <div className="relative shrink-0">
-
-                  <div className="w-16 h-16 rounded-full p-[2px] bg-[#c9a45b]">
-
-                    <img
-                      src={testimonial.image}
-                      alt={testimonial.name}
-                      loading="lazy"
-                      className="w-full h-full rounded-full object-cover"
-                    />
-
-                  </div>
-
-                  {/* Online indicator */}
-                  <div className="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-[#8b1e1e] border-2 border-[#faf7f0]" />
-
+                <div className="rounded-full bg-gradient-to-br from-[#b58dbd] via-[#d8b8d5] to-[#d4b68d] p-[3px] shadow-md">
+                  <img
+                    src={testimonial.image}
+                    alt={testimonial.name}
+                    loading="lazy"
+                    className="h-[58px] w-[58px] rounded-full border-2 border-white object-cover"
+                  />
                 </div>
 
-                <div>
-
-                  <h3 className="montserrat text-base font-extrabold text-[#2c1a11]">
+                <div className="min-w-0">
+                  <h3 className="montserrat text-[15px] font-extrabold text-[#302536]">
                     {testimonial.name}
                   </h3>
 
-                  <div className="flex items-center gap-1 mt-1">
-
-                    <MapPin className="w-3 h-3 text-[#a27a32]" />
-
-                    <span className="text-xs text-[#85766a]">
+                  <div className="mt-1.5 flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5 text-[#b58dbd]" />
+                    <span className="text-xs font-medium text-[#8d818e]">
                       {testimonial.location}
                     </span>
-
                   </div>
-
                 </div>
 
               </div>
 
-              {/* ================================= */}
-              {/* STARS */}
-              {/* ================================= */}
-
-              <div className="flex items-center gap-0.5 mt-5">
-
+              {/* Stars */}
+              <div className="mt-6 flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}
-                    className="w-3.5 h-3.5 fill-[#c49b48] text-[#c49b48]"
+                    className="h-4 w-4 fill-[#d4ad75] text-[#d4ad75]"
                   />
                 ))}
-
+                <span className="ml-2 text-[10px] font-semibold tracking-wide text-[#a18b9e]">
+                  5.0
+                </span>
               </div>
 
-              {/* ================================= */}
-              {/* TEXT */}
-              {/* ================================= */}
-
+              {/* Review Text */}
               <p
-                className={`mt-4 open-sans text-[14px] leading-7 text-[#62564c] ${
-                  index === 0
-                    ? "lg:text-[15px] lg:leading-8"
-                    : ""
+                className={`open-sans mt-4 flex-1 text-[13px] leading-7 text-[#716674] ${
+                  index === 0 ? "lg:text-[14px] lg:leading-8" : ""
                 }`}
               >
                 “{testimonial.text}”
               </p>
 
-              {/* ================================= */}
-              {/* FOOTER */}
-              {/* ================================= */}
-
-              <div className="mt-6 pt-4 border-t border-[#e4d9c8] flex items-center justify-between">
-
-                <span className="text-[9px] tracking-[0.18em] font-bold text-[#a17a37]">
-                  VERIFIED EXPERIENCE
+              {/* Card Footer */}
+              <div className="mt-6 flex items-center justify-between border-t border-[#f0e8f0] pt-4">
+                <span className="text-[9px] font-bold tracking-[0.16em] text-[#a47aaf]">
+                  CLIENT EXPERIENCE
                 </span>
 
-                <span className="w-7 h-[2px] bg-[#c9a45b]" />
-
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f7f0f8] transition-colors group-hover:bg-[#eee1f1]">
+                  <Quote className="h-3.5 w-3.5 text-[#a47aaf]" />
+                </div>
               </div>
 
             </article>
@@ -274,42 +238,46 @@ export default function Testimonials() {
 
         </div>
 
-        {/* ======================================== */}
-        {/* BOTTOM CTA */}
-        {/* ======================================== */}
+        {/* Bottom CTA */}
+        <div className="relative mt-16 overflow-hidden rounded-[30px] border border-[#eaddec] bg-gradient-to-br from-[#faf5fb] via-white to-[#fbf1ec] px-6 py-9 shadow-[0_15px_45px_rgba(91,61,99,0.07)] md:px-12 md:py-11">
 
-        <div className="mt-12 flex justify-center">
+          <div className="pointer-events-none absolute -right-10 -top-20 h-56 w-56 rounded-full bg-[#e8d8ee]/50 blur-3xl" />
 
-          <div className="flex flex-col sm:flex-row items-center gap-5 bg-[#2b1a12] border border-[#c9a45b]/20 rounded-2xl px-6 md:px-8 py-5 shadow-xl">
+          <div className="relative z-10 flex flex-col items-center justify-between gap-7 text-center md:flex-row md:text-left">
 
-            <div className="text-center sm:text-left">
+            <div className="max-w-xl">
+              <div className="mb-3 inline-flex items-center gap-2 text-[#a47aaf]">
+                <Sparkles className="h-4 w-4" />
+                <span className="text-[10px] font-bold tracking-[0.18em]">
+                  WE ARE HERE TO HELP
+                </span>
+              </div>
 
-              <p className="montserrat text-base font-bold text-[#fff8e9]">
-                Looking for personal guidance?
+              <h3 className="montserrat text-xl font-extrabold text-[#302536] md:text-2xl">
+                Looking for Personal Guidance?
+              </h3>
+
+              <p className="mt-2 text-sm leading-6 text-[#827584]">
+                Speak with us privately about your concerns and receive
+                personal guidance.
               </p>
-
-              <p className="text-xs text-[#b9aa9b] mt-1">
-                Speak with us privately about your concerns.
-              </p>
-
             </div>
 
             <a
               href={`https://wa.me/${whatsapp_number}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#8b1e1e] text-white text-sm font-bold hover:bg-[#a42828] hover:-translate-y-0.5 transition-all"
+              className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#9870a6] to-[#b58dbd] px-7 py-4 text-sm font-bold text-white shadow-[0_8px_22px_rgba(152,112,166,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(152,112,166,0.35)]"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="h-5 w-5" />
               Start a Conversation
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
             </a>
 
           </div>
-
         </div>
 
       </div>
-
     </section>
   );
 }
