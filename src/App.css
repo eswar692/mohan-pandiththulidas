@@ -34,3 +34,8 @@
     transform: rotate(360deg);
   }
 }
+
+.gt-custom-item:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}

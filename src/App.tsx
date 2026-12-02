@@ -3,13 +3,20 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Servises";
 import Contact from "./pages/Contact";
-import Header from "./Genaral/Header";
+import Header, { BodyTranslate } from "./Genaral/Header";
 import Footer from "./Genaral/Footer";
 import CallToAction from "./Genaral/CallToAction";
 import PrivacyPolicy from "./pages/Privacy-policy";
+import { GTranslateProvider } from 'react-gtranslate';
 
 const App = () => {
   return (
+
+   <GTranslateProvider
+      defaultLanguage="en"
+      languages={['en', 'fr','nl', 'es', 'hi']} 
+      detectBrowserLanguage={false}>
+        <BodyTranslate/>
     <div>
       <Header />
       <Routes>
@@ -26,6 +33,8 @@ const App = () => {
       <CallToAction />
       {/* <FlotForm /> */}
     </div>
+   </GTranslateProvider> 
+    
   );
 };
 
